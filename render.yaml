@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: citas-medicas
+    env: docker
+    plan: free
+    repo: https://github.com/Joshue-Jota/citas-medicas.git
+    branch: main
+    envVars:
+      # Opción A (simple): pega la URI completa en el dashboard de Render
+      - key: MYSQL_URI
+        value: ""
+
+      # Opción B (más control): variables separadas - deja la contraseña vacía aquí
+      - key: DB_HOST
+        value: "sistemaclinico-joshuecharles-e7a0.c.aivencloud.com"
+      - key: DB_PORT
+        value: "22694"
+      - key: DB_USER
+        value: "avnadmin"
+      - key: DB_PASS
+        value: ""          # <-- NO pongas la contraseña aquí en el repo
+      - key: DB_NAME
+        value: "defaultdb"
+      - key: AIVEN_CA_PEM
+        value: ""          # <-- NO pegues el ca.pem en el repo; pégalo en Render UI (secret)
